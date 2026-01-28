@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Immigration Court Script (EOIR) — Multilingual</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121b2f;
+      --text:#eaf0ff;
+      --muted:#b9c3dd;
+      --accent:#7aa2ff;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --good:#2dd4bf;
+      --border:rgba(255,255,255,.12);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(122,162,255,.20), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(45,212,191,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    header{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    h1{
+      font-size: 22px;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    select, button{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline:none;
+    }
+    button{ cursor:pointer; }
+    button:hover, select:hover{
+      border-color: rgba(122,162,255,.55);
+    }
+    .top-notices{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin: 10px 0 6px;
+    }
+    .callout{
+      border-left: 4px solid rgba(255,204,102,.85);
+      background: rgba(255,204,102,.10);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    .card{
+      background: rgba(18,27,47,.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(0,0,0,.25);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .pill{
+      display:inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      margin-left:8px;
+      vertical-align: middle;
+    }
+    .script{
+      border-left: 4px solid rgba(122,162,255,.75);
+      background: rgba(122,162,255,.08);
+      padding: 14px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .note{
+      color: var(--muted);
+      font-size: 14px;
+      margin: 8px 0 0;
+    }
+    .box{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    ul{margin:10px 0 0 18px}
+    li{margin: 6px 0}
+    .dont li{color: #ffd0d0}
+    .do li{color: #d6fff6}
+    .disclaimer{
+      border-left: 4px solid rgba(255,107,107,.85);
+      background: rgba(255,107,107,.10);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffe7e7;
+      font-size: 14px;
+    }
+    .small{
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Print styles */
+    @media print {
+      body{background:#fff;color:#000}
+      .wrap{max-width: 100%; padding: 0}
+      header .controls{display:none !important}
+      .card{box-shadow:none; background:#fff; border:1px solid #ccc}
+      .script{background:#f3f6ff; color:#000}
+      .disclaimer{background:#fff3f3; color:#000}
+      .callout{background:#fff8ea; color:#000}
+      .pill{color:#333;border-color:#ccc;background:#f5f5f5}
+    }
+    /* Make the closed dropdown readable on the dark background */
+    select {
+      color: var(--text);
+      background: rgba(255,255,255,.08);
+    }
+    /* Make dropdown options readable when the menu opens (often white background) */
+    select option {
+      color: #111 !important;          /* readable on white */
+      background: #fff !important;     /* consistent dropdown background */
+    } 
+    /* Optional: improve hover/selection readability (browser support varies) */
+    select option:checked {
+      background: #dbe6ff !important;
+      color: #111 !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="title">Immigration Court (EOIR) Script — If DHS or the Judge Proposes Dismissal</h1>
+        <p class="sub" id="subtitle">A short, calm script for people without lawyers to preserve jurisdiction when possible.</p>
+      </div>
+      <div class="controls">
+        <label for="lang" id="langLabel" style="color:var(--muted);font-size:14px;">Language</label>
+        <select id="lang" aria-label="Language selector">
+          <option value="en" selected>English</option>
+          <option value="es">Español</option>
+          <option value="ht">Kreyòl Ayisyen</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+        </select>
+        <button type="button" id="printBtn">Print</button>
+      </div>
+    </header>
+
+    <div class="top-notices">
+      <div class="callout" id="communityNotice"></div>
+      <div class="callout" id="interpreterNotice"></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2 id="prefaceHeader">First: ask permission to read <span class="pill" id="pill0">Say this first</span></h2>
+        <pre class="script" id="prefaceScript">“Your Honor, I am not represented, and I have prepared a short statement. May I read it?”</pre>
+        <p class="note" id="prefaceNote">If the Judge says “go ahead” (or nods), read the main script below. If the Judge interrupts, stop and answer the question.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="mainScriptHeader">Read this aloud if dismissal is proposed <span class="pill" id="pill1">Primary script</span></h2>
+        <pre class="script" id="mainScript">“Your Honor, respectfully, I oppose dismissal of my case.
+
+I have a pending asylum application, and I respectfully ask the Court to retain jurisdiction and adjudicate my claim on the merits.
+
+In the alternative, if the Court is not inclined to proceed today, I respectfully request administrative closure or a continuance for good cause, so that jurisdiction is preserved and I am not prejudiced.
+
+I am appearing in good faith and wish to proceed lawfully. Thank you, Your Honor.”</pre>
+        <p class="note" id="mainScriptNote">Tip: keep your voice calm and slow. Stop after reading unless the Judge asks questions.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="interruptHeader">If you are interrupted <span class="pill" id="pill4">Very common</span></h2>
+        <pre class="script" id="interruptScript">“Yes, Your Honor.”  (Pause. Answer the question briefly and truthfully.)
+
+Then: “May I finish the short statement, Your Honor?”</pre>
+        <p class="note" id="interruptNote">Do not talk over the Judge. If the Judge says “no,” stop and proceed with the hearing.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="followupHeader">If the Judge says “dismissal helps you” <span class="pill" id="pill2">Optional one-sentence follow-up</span></h2>
+        <pre class="script" id="followupScript">“Respectfully, Your Honor, dismissal would leave me without court jurisdiction while my protection claim remains unresolved, so I ask to proceed or preserve the case.”</pre>
+        <p class="note" id="followupNote">Use only if needed. Otherwise, just read the main script.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="whyHeader">If the Judge asks “why do you oppose dismissal?” <span class="pill" id="pill3">Safe answer</span></h2>
+        <pre class="script" id="whyScript">“Because I wish to pursue my asylum claim lawfully under the Court’s jurisdiction, and dismissal would prejudice that process.”</pre>
+      </section>
+
+      <section class="card">
+        <h2 id="howHeader">How to read this in court (quick rules)</h2>
+        <div class="box">
+          <ul class="do" id="howList">
+            <li>Ask permission first: “May I read a short statement?”</li>
+            <li>Read slowly. One sentence at a time.</li>
+            <li>If the Judge interrupts, stop and answer.</li>
+            <li>Keep it procedural: “jurisdiction,” “adjudicate,” “continuance,” “administrative closure.”</li>
+            <li>Do not add extra arguments unless the Judge asks.</li>
+          </ul>
+        </div>
+        <p class="small" id="howSmall">Note: Many judges allow pro se respondents to read short prepared statements. This is common and generally acceptable when respectful and brief.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="doNotHeader">What NOT to say (common mistakes)</h2>
+        <div class="box">
+          <ul class="dont" id="doNotList">
+            <li>“I agree.” (unless you fully understand the consequences)</li>
+            <li>“Whatever DHS recommends.”</li>
+            <li>“I just want this over with.”</li>
+            <li>“I can refile later.”</li>
+            <li>“I trust DHS.”</li>
+          </ul>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <div id="calloutText"><strong>Why:</strong> In immigration court, “dismissal” can remove the court’s jurisdiction without giving lawful status.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="remindersHeader">Quick reminders</h2>
+        <div class="box">
+          <ul class="do" id="remindersList">
+            <li>Bring this page printed or saved offline.</li>
+            <li>If asked yes/no questions, answer briefly and truthfully.</li>
+            <li>If you feel pressured, request a continuance to consult counsel.</li>
+            <li>Stay polite and procedural: focus on “jurisdiction,” “adjudication,” “continuance,” and “administrative closure.”</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="disclaimerHeader">Important disclaimer</h2>
+        <div class="disclaimer" id="disclaimerText"></div>
+      </section>
+    </div>
+
+    <footer id="footerText">Designed to be readable under stress. Keep it short, calm, and on the record.</footer>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    const TEXT = {
+      en: {
+        title: "Immigration Court (EOIR) Script — If DHS or the Judge Proposes Dismissal",
+        subtitle: "A short, calm script for people without lawyers to preserve jurisdiction when possible.",
+        langLabel: "Language",
+        printBtn: "Print",
+
+        communityNotice:
+          "<strong>Community review notice:</strong><br>" +
+          "This material has <strong>not yet been reviewed by community members or language specialists</strong>. " +
+          "It is shared in <strong>good faith</strong> to help people understand court procedure and assist with self-advocacy.",
+
+        interpreterNotice:
+          "<strong>Language help:</strong><br>" +
+          "If English is not your first language, you have the right to ask the Court for an interpreter in your language. " +
+          "You may ask for an interpreter even if you speak some English.",
+
+        prefaceHeader: "First: ask permission to read",
+        pill0: "Say this first",
+        prefaceScript: "“Your Honor, I am not represented, and I have prepared a short statement. May I read it?”",
+        prefaceNote: "If the Judge says “go ahead” (or nods), read the main script below. If the Judge interrupts, stop and answer the question.",
+
+        mainScriptHeader: "Read this aloud if dismissal is proposed",
+        pill1: "Primary script",
+        mainScript:
+`“Your Honor, respectfully, I oppose dismissal of my case.
+
+I have a pending asylum application, and I respectfully ask the Court to retain jurisdiction and adjudicate my claim on the merits.
+
+In the alternative, if the Court is not inclined to proceed today, I respectfully request administrative closure or a continuance for good cause, so that jurisdiction is preserved and I am not prejudiced.
+
+I am appearing in good faith and wish to proceed lawfully. Thank you, Your Honor.”`,
+        mainScriptNote: "Tip: keep your voice calm and slow. Stop after reading unless the Judge asks questions.",
+
+        interruptHeader: "If you are interrupted",
+        pill4: "Very common",
+        interruptScript:
+`“Yes, Your Honor.”  (Pause. Answer the question briefly and truthfully.)
+
+Then: “May I finish the short statement, Your Honor?”`,
+        interruptNote: "Do not talk over the Judge. If the Judge says “no,” stop and proceed with the hearing.",
+
+        followupHeader: "If the Judge says “dismissal helps you”",
+        pill2: "Optional one-sentence follow-up",
+        followupScript:
+`“Respectfully, Your Honor, dismissal would leave me without court jurisdiction while my protection claim remains unresolved, so I ask to proceed or preserve the case.”`,
+        followupNote: "Use only if needed. Otherwise, just read the main script.",
+
+        whyHeader: "If the Judge asks “why do you oppose dismissal?”",
+        pill3: "Safe answer",
+        whyScript:
+`“Because I wish to pursue my asylum claim lawfully under the Court’s jurisdiction, and dismissal would prejudice that process.”`,
+
+        howHeader: "How to read this in court (quick rules)",
+        howList: [
+          "Ask permission first: “May I read a short statement?”",
+          "Read slowly. One sentence at a time.",
+          "If the Judge interrupts, stop and answer.",
+          "Keep it procedural: “jurisdiction,” “adjudicate,” “continuance,” “administrative closure.”",
+          "Do not add extra arguments unless the Judge asks."
+        ],
+        howSmall: "Note: Many judges allow pro se respondents to read short prepared statements. This is common and generally acceptable when respectful and brief.",
+
+        doNotHeader: "What NOT to say (common mistakes)",
+        doNotList: [
+          "“I agree.” (unless you fully understand the consequences)",
+          "“Whatever DHS recommends.”",
+          "“I just want this over with.”",
+          "“I can refile later.”",
+          "“I trust DHS.”"
+        ],
+        calloutText: "<strong>Why:</strong> In immigration court, “dismissal” can remove the court’s jurisdiction without giving lawful status.",
+
+        remindersHeader: "Quick reminders",
+        remindersList: [
+          "Bring this page printed or saved offline.",
+          "If asked yes/no questions, answer briefly and truthfully.",
+          "If you feel pressured, request a continuance to consult counsel.",
+          "Stay polite and procedural: focus on “jurisdiction,” “adjudication,” “continuance,” and “administrative closure.”"
+        ],
+
+        disclaimerHeader: "Important disclaimer",
+        disclaimerText:
+          "This is general educational information, not legal advice. It cannot stop ICE enforcement actions. " +
+          "Court procedures and available tools (including administrative closure) can vary by location and legal rules. " +
+          "Translations are provided for accessibility and have not yet been reviewed by community members or language specialists. " +
+          "If you can, consult a qualified immigration attorney—especially if you have any prior orders, criminal history, or complex issues.",
+
+        footerText: "Designed to be readable under stress. Keep it short, calm, and on the record."
+      },
+
+      es: {
+        title: "Guion para Corte de Inmigración (EOIR) — Si DHS o el Juez Propone Desestimar el Caso",
+        subtitle: "Un guion corto y tranquilo para personas sin abogado, para preservar la jurisdicción cuando sea posible.",
+        langLabel: "Idioma",
+        printBtn: "Imprimir",
+
+        communityNotice:
+          "<strong>Aviso sobre revisión comunitaria:</strong><br>" +
+          "Este material <strong>aún no ha sido revisado por miembros de la comunidad ni por especialistas de idioma</strong>. " +
+          "Se comparte de <strong>buena fe</strong> para ayudar a entender el procedimiento en la corte y apoyar la autodefensa.",
+
+        interpreterNotice:
+          "<strong>Ayuda de idioma:</strong><br>" +
+          "Si el inglés no es su primer idioma, usted tiene el derecho de pedirle a la Corte un intérprete en su idioma. " +
+          "Puede pedir un intérprete aunque hable algo de inglés.",
+
+        prefaceHeader: "Primero: pida permiso para leer",
+        pill0: "Diga esto primero",
+        prefaceScript: "“Su Señoría, no tengo abogado y preparé una declaración corta. ¿Puedo leerla?”",
+        prefaceNote: "Si el juez dice “adelante” (o asiente), lea el guion principal. Si el juez lo interrumpe, deténgase y conteste la pregunta.",
+
+        mainScriptHeader: "Lea esto en voz alta si proponen desestimar el caso",
+        pill1: "Guion principal",
+        mainScript:
+`“Su Señoría, respetuosamente, me opongo a que se desestime mi caso.
+
+Tengo una solicitud de asilo pendiente, y respetuosamente pido que la Corte mantenga la jurisdicción y decida mi caso en cuanto al fondo.
+
+En forma alternativa, si la Corte no va a proceder hoy, respetuosamente solicito el cierre administrativo o una prórroga por causa justificada, para que se preserve la jurisdicción y no se me perjudique.
+
+Estoy compareciendo de buena fe y deseo proceder conforme a la ley. Gracias, Su Señoría.”`,
+        mainScriptNote: "Consejo: hable despacio y con calma. Deténgase después de leer, a menos que el juez le haga preguntas.",
+
+        interruptHeader: "Si lo interrumpen",
+        pill4: "Muy común",
+        interruptScript:
+`“Sí, Su Señoría.”  (Pausa. Conteste la pregunta de manera breve y con la verdad.)
+
+Luego: “¿Puedo terminar la declaración corta, Su Señoría?”`,
+        interruptNote: "No hable encima del juez. Si el juez dice “no,” deténgase y continúe con la audiencia.",
+
+        followupHeader: "Si el juez dice “esto le ayuda”",
+        pill2: "Respuesta opcional de una frase",
+        followupScript:
+`“Respetuosamente, Su Señoría, una desestimación me dejaría sin la jurisdicción de la Corte mientras mi solicitud de protección sigue sin resolverse, por lo que pido proceder o preservar el caso.”`,
+        followupNote: "Úselo solo si es necesario. Si no, lea solamente el guion principal.",
+
+        whyHeader: "Si el juez pregunta “¿por qué se opone?”",
+        pill3: "Respuesta segura",
+        whyScript:
+`“Porque deseo continuar mi solicitud de asilo conforme a la ley bajo la jurisdicción de la Corte, y una desestimación perjudicaría ese proceso.”`,
+
+        howHeader: "Cómo leer esto en la corte (reglas rápidas)",
+        howList: [
+          "Pida permiso primero: “¿Puedo leer una declaración corta?”",
+          "Lea despacio. Una frase a la vez.",
+          "Si el juez lo interrumpe, deténgase y conteste.",
+          "Manténgalo procesal: “jurisdicción”, “decisión sobre el fondo”, “prórroga” y “cierre administrativo”.",
+          "No agregue más argumentos a menos que el juez lo pida."
+        ],
+        howSmall: "Nota: Muchos jueces permiten que personas sin abogado lean declaraciones cortas preparadas. Es común y generalmente aceptable si es respetuoso y breve.",
+
+        doNotHeader: "Qué NO decir (errores comunes)",
+        doNotList: [
+          "“Estoy de acuerdo.” (a menos que entienda completamente las consecuencias)",
+          "“Lo que recomiende DHS.”",
+          "“Solo quiero que esto termine.”",
+          "“Puedo volver a presentar después.”",
+          "“Confío en DHS.”"
+        ],
+        calloutText: "<strong>Por qué:</strong> En la corte de inmigración, “desestimar” puede quitar la jurisdicción sin otorgar estatus legal.",
+
+        remindersHeader: "Recordatorios rápidos",
+        remindersList: [
+          "Lleve esta página impresa o guardada sin conexión.",
+          "Si le hacen preguntas de sí/no, responda breve y con la verdad.",
+          "Si siente presión, solicite una prórroga para consultar con un abogado.",
+          "Manténgase respetuoso y enfocado en el procedimiento: “jurisdicción”, “decisión sobre el fondo”, “prórroga” y “cierre administrativo”."
+        ],
+
+        disclaimerHeader: "Aviso importante",
+        disclaimerText:
+          "Esto es información educativa general, no asesoría legal. No puede impedir acciones de ICE. " +
+          "Los procedimientos y las herramientas disponibles (incluido el cierre administrativo) pueden variar según el lugar y las reglas legales. " +
+          "Las traducciones se ofrecen por accesibilidad y aún no han sido revisadas por miembros de la comunidad ni por especialistas de idioma. " +
+          "Si puede, consulte con un abogado de inmigración calificado—especialmente si tiene órdenes previas, historial criminal u otros temas complejos.",
+
+        footerText: "Diseñado para poder leerse bajo estrés. Manténgalo corto, calmado y en el acta."
+      },
+
+      ht: {
+        title: "Guion pou Tribinal Imigrasyon (EOIR) — Si DHS oswa Jij la Pwopoze Fèmen Dosye a",
+        subtitle: "Yon ti guion kout, trankil, pou moun ki pa gen avoka, pou ede konsève jiridiksyon lè sa posib.",
+        langLabel: "Lang",
+        printBtn: "Enprime",
+
+        communityNotice:
+          "<strong>Nòt sou revizyon kominotè:</strong><br>" +
+          "Materyèl sa a <strong>poko revize pa manm kominote a ni pa espesyalis lang</strong>. " +
+          "Nou pataje l <strong>an bon lafwa</strong> pou ede moun konprann pwosedi tribinal la epi ede yo pale pou tèt yo.",
+
+        interpreterNotice:
+          "<strong>Èd pou lang:</strong><br>" +
+          "Si angle pa premye lang ou, ou gen dwa mande Tribinal la yon entèprèt nan lang ou konprann pi byen. " +
+          "Ou ka mande yon entèprèt menm si ou pale yon ti angle.",
+
+        prefaceHeader: "Premye: mande pèmisyon pou li",
+        pill0: "Dige sa an premye",
+        prefaceScript: "“Su Onorab, mwen pa gen avoka, epi mwen prepare yon ti deklarasyon kout. Èske mwen ka li li?”",
+        prefaceNote: "Si Jij la di “ok” (oswa li fè siy), li guion prensipal la anba a. Si Jij la koupe w, sispann epi reponn kesyon an.",
+
+        mainScriptHeader: "Li sa anwole si yo pwopoze fèmen dosye a",
+        pill1: "Guion prensipal",
+        mainScript:
+`“Su Onorab, avèk respè, mwen pa dakò pou yo fèmen dosye mwen an.
+
+Mwen gen yon demann azil ki an atant, epi mwen mande Tribinal la, avèk respè, pou li kenbe jiridiksyon an epi deside sou dosye mwen an sou baz merit yo.
+
+Si Tribinal la pa vle kontinye jodi a, kòm yon altènativ, mwen mande pou fèmen dosye a administrativman oswa pou bay yon ranvwa pou bon rezon, pou jiridiksyon an rete konsève epi pou sa pa fè m domaj.
+
+Mwen prezante nan bon lafwa epi mwen vle kontinye legalman. Mèsi, Su Onorab.”`,
+        mainScriptNote: "Konsèy: pale dousman, ak kalm. Sispann apre ou fin li, sof si Jij la poze w kestyon.",
+
+        interruptHeader: "Si yo entèwonp ou",
+        pill4: "Sa rive souvan",
+        interruptScript:
+`“Wi, Su Onorab.”  (Poz. Reponn kestyon an kout epi verite.)
+
+Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
+        interruptNote: "Pa pale sou Jij la. Si Jij la di “non,” sispann epi kontinye ak odyans lan.",
+
+        followupHeader: "Si Jij la di “fèmen dosye a ap ede w”",
+        pill2: "Repons opsyonèl (1 fraz)",
+        followupScript:
+`“Avèk respè, Su Onorab, fèmen dosye a ta kite m san jiridiksyon Tribinal la pandan demann pwoteksyon mwen an poko rezoud, se poutèt sa mwen mande pou n kontinye oswa pou n konsève dosye a.”`,
+        followupNote: "Sèvi ak sa sèlman si sa nesesè. Sinon, li guion prensipal la sèlman.",
+
+        whyHeader: "Si Jij la mande “poukisa ou pa dakò?”",
+        pill3: "Repons ki pi an sekirite",
+        whyScript:
+`“Paske mwen vle pouswiv demann azil mwen legalman anba jiridiksyon Tribinal la, epi fèmen dosye a ta fè pwosesis la mal.”`,
+
+        howHeader: "Kijan pou li sa nan tribinal (règ rapid)",
+        howList: [
+          "Mande pèmisyon an premye: “Èske mwen ka li yon ti deklarasyon kout?”",
+          "Li dousman. Yon fraz pa yon fraz.",
+          "Si Jij la entèwonp ou, sispann epi reponn.",
+          "Rete sou pwosedi: “jiridiksyon”, “deside sou merit”, “ranvwa”, “fèmen administrativman”.",
+          "Pa ajoute lòt agiman sof si Jij la mande."
+        ],
+        howSmall: "Nòt: Anpil jij pèmèt moun ki pa gen avoka li yon ti deklarasyon kout yo prepare. Sa komen e anjeneral akseptab si li fèt ak respè epi li kout.",
+
+        doNotHeader: "Sa pou PA di (erè komen)",
+        doNotList: [
+          "“Mwen dakò.” (sof si ou konprann konsekans yo nèt)",
+          "“Kèlkeswa sa DHS rekòmande.”",
+          "“Mwen jis vle fini ak sa.”",
+          "“Mwen ka re-depoze pita.”",
+          "“Mwen fè DHS konfyans.”"
+        ],
+        calloutText: "<strong>Poukisa:</strong> Nan tribinal imigrasyon, “fèmen dosye a” ka retire jiridiksyon Tribinal la san li pa bay estati legal.",
+
+        remindersHeader: "Ti rapèl rapid",
+        remindersList: [
+          "Pote paj sa a enprime oswa sove li pou li mache san entènèt.",
+          "Si yo poze kesyon wi/non, reponn kout epi verite.",
+          "Si ou santi yo ap prese w, mande yon ranvwa pou ou ka konsilte yon avoka.",
+          "Rete polite epi rete sou pwosedi: “jiridiksyon”, “merit”, “ranvwa”, “fèmen administrativman”."
+        ],
+
+        disclaimerHeader: "Avètisman enpòtan",
+        disclaimerText:
+          "Sa a se enfòmasyon edikatif jeneral, li pa konsèy legal. Li pa ka anpeche aksyon ICE. " +
+          "Pwosedi tribinal yo ak zouti ki disponib (tankou fèmen administrativman) ka chanje selon kote ak règ legal yo. " +
+          "Tradiksyon yo fèt pou aksè, epi yo poko revize pa manm kominote a ni pa espesyalis lang. " +
+          "Si ou kapab, pale ak yon avoka imigrasyon ki kalifye—espesyalman si ou gen ansyen lòd, dosye kriminèl, oswa lòt bagay ki konplike.",
+
+        footerText: "Fèt pou li fasil lè ou anba estrès. Kenbe l kout, trankil, epi sou dosye a."
+      },
+
+      hi: {
+        title: "इमिग्रेशन कोर्ट (EOIR) स्क्रिप्ट — यदि DHS या जज मामला खारिज करने का प्रस्ताव दें",
+        subtitle: "बिना वकील वाले लोगों के लिए एक छोटा, शांत स्क्रिप्ट—जब संभव हो, अदालत का अधिकार क्षेत्र बनाए रखने में मदद के लिए।",
+        langLabel: "भाषा",
+        printBtn: "प्रिंट",
+
+        communityNotice:
+          "<strong>समुदाय समीक्षा सूचना:</strong><br>" +
+          "इस सामग्री की <strong>अभी तक समुदाय के सदस्यों या भाषा विशेषज्ञों द्वारा समीक्षा नहीं की गई है</strong>। " +
+          "इसे अदालत की प्रक्रिया समझने और स्वयं पक्ष रखने में सहायता के लिए <strong>सद्भावना से</strong> साझा किया गया है।",
+
+        interpreterNotice:
+          "<strong>भाषा सहायता:</strong><br>" +
+          "यदि अंग्रेज़ी आपकी पहली भाषा नहीं है, तो आपको अदालत से अपनी भाषा में दुभाषिया (interpreter) मांगने का अधिकार है। " +
+          "यदि आप कुछ अंग्रेज़ी बोलते/बोलती हों तब भी आप दुभाषिया मांग सकते/सकती हैं।",
+
+        prefaceHeader: "पहले: पढ़ने की अनुमति माँगें",
+        pill0: "यह पहले कहें",
+        prefaceScript: "“महोदय/महोदया, मेरे पास वकील नहीं है, और मैंने एक छोटा सा बयान तैयार किया है। क्या मैं इसे पढ़ सकता/सकती हूँ?”",
+        prefaceNote: "यदि जज “ठीक है” कहते हैं (या संकेत करते हैं), तो नीचे मुख्य स्क्रिप्ट पढ़ें। यदि जज बीच में रोकें, तो रुकें और प्रश्न का उत्तर दें।",
+
+        mainScriptHeader: "यदि मामला खारिज करने का प्रस्ताव हो तो यह पढ़ें",
+        pill1: "मुख्य स्क्रिप्ट",
+        mainScript:
+`“महोदय/महोदया, सम्मानपूर्वक, मैं अपने मामले को खारिज किए जाने का विरोध करता/करती हूँ।
+
+मेरी शरण (asylum) की याचिका लंबित है, और मैं सम्मानपूर्वक निवेदन करता/करती हूँ कि न्यायालय इस मामले पर अपना अधिकार क्षेत्र बनाए रखे और मेरे दावे का गुण-दोष के आधार पर निर्णय करे।
+
+वैकल्पिक रूप से, यदि न्यायालय आज आगे बढ़ने के पक्ष में नहीं है, तो मैं सम्मानपूर्वक प्रशासनिक रूप से मामला बंद करने या उचित कारण के आधार पर स्थगन (continuance) का अनुरोध करता/करती हूँ, ताकि अधिकार क्षेत्र बना रहे और मुझे कोई नुकसान न हो।
+
+मैं सद्भावना में उपस्थित हूँ और कानूनी रूप से आगे बढ़ना चाहता/चाहती हूँ। धन्यवाद, महोदय/महोदया।”`,
+        mainScriptNote: "सलाह: शांत और धीरे बोलें। पढ़ने के बाद रुकें, जब तक जज प्रश्न न पूछें।",
+
+        interruptHeader: "यदि जज बीच में रोकें",
+        pill4: "बहुत सामान्य",
+        interruptScript:
+`“जी, महोदय/महोदया।”  (रुकें। प्रश्न का संक्षेप में और सत्य उत्तर दें।)
+
+फिर: “क्या मैं अपना छोटा बयान पूरा कर सकता/सकती हूँ, महोदय/महोदया?”`,
+        interruptNote: "जज की बात के ऊपर न बोलें। यदि जज “नहीं” कहें, तो रुकें और सुनवाई जारी रखें।",
+
+        followupHeader: "यदि जज कहें “खारिज करना आपके लिए मददगार है”",
+        pill2: "वैकल्पिक (एक वाक्य)",
+        followupScript:
+`“सम्मानपूर्वक, महोदय/महोदया, मामला खारिज किए जाने से मेरा संरक्षण संबंधी दावा अभी तय हुए बिना न्यायालय का अधिकार क्षेत्र समाप्त हो जाएगा, इसलिए मैं आगे बढ़ने या मामले को सुरक्षित रखने का अनुरोध करता/करती हूँ।”`,
+        followupNote: "केवल आवश्यकता होने पर उपयोग करें। अन्यथा, सिर्फ मुख्य स्क्रिप्ट पढ़ें।",
+
+        whyHeader: "यदि जज पूछें “आप विरोध क्यों कर रहे/रही हैं?”",
+        pill3: "सुरक्षित उत्तर",
+        whyScript:
+`“क्योंकि मैं न्यायालय के अधिकार क्षेत्र के अंतर्गत अपनी शरण याचिका को कानूनी रूप से आगे बढ़ाना चाहता/चाहती हूँ, और मामला खारिज किए जाने से उस प्रक्रिया को नुकसान पहुँचेगा।”`,
+
+        howHeader: "अदालत में इसे कैसे पढ़ें (त्वरित नियम)",
+        howList: [
+          "पहले अनुमति माँगें: “क्या मैं एक छोटा बयान पढ़ सकता/सकती हूँ?”",
+          "धीरे पढ़ें। एक समय में एक वाक्य।",
+          "यदि जज रोकें, तो रुकें और उत्तर दें।",
+          "प्रक्रियात्मक शब्दों पर रहें: “अधिकार क्षेत्र”, “निर्णय”, “स्थगन”, “प्रशासनिक बंद/closure”.",
+          "जब तक जज न पूछें, अतिरिक्त तर्क न जोड़ें।"
+        ],
+        howSmall: "नोट: कई जज बिना वकील वाले लोगों को छोटा तैयार बयान पढ़ने देते हैं। सम्मानपूर्वक और संक्षिप्त होने पर यह सामान्यतः स्वीकार्य है।",
+
+        doNotHeader: "क्या न कहें (सामान्य गलतियाँ)",
+        doNotList: [
+          "“मैं सहमत हूँ।” (जब तक आप परिणाम पूरी तरह न समझें)",
+          "“DHS जो कहे वही।”",
+          "“मैं बस यह खत्म करना चाहता/चाहती हूँ।”",
+          "“मैं बाद में फिर से दाखिल कर दूँगा/दूँगी।”",
+          "“मुझे DHS पर भरोसा है।”"
+        ],
+        calloutText: "<strong>क्यों:</strong> इमिग्रेशन कोर्ट में “खारिज करना” बिना वैध स्टेटस दिए अदालत का अधिकार क्षेत्र समाप्त कर सकता है।",
+
+        remindersHeader: "त्वरित याद दिलाने वाली बातें",
+        remindersList: [
+          "यह पेज प्रिंट करके या ऑफ़लाइन सेव करके लाएँ।",
+          "यदि हाँ/नहीं के प्रश्न हों, तो संक्षेप में और सत्य उत्तर दें।",
+          "यदि दबाव महसूस हो, तो वकील से सलाह लेने के लिए स्थगन माँगें।",
+          "शांत और प्रक्रियात्मक रहें: “अधिकार क्षेत्र”, “निर्णय”, “स्थगन”, “प्रशासनिक closure”."
+        ],
+
+        disclaimerHeader: "महत्वपूर्ण अस्वीकरण",
+        disclaimerText:
+          "यह सामान्य शैक्षिक जानकारी है, कानूनी सलाह नहीं। यह ICE की कार्रवाई को रोक नहीं सकता। " +
+          "अदालत की प्रक्रियाएँ और उपलब्ध विकल्प (जैसे administrative closure) स्थान और कानूनी नियमों के अनुसार बदल सकते हैं। " +
+          "अनुवाद पहुँच के लिए दिए गए हैं और अभी तक समुदाय के सदस्यों या भाषा विशेषज्ञों द्वारा समीक्षा नहीं की गई है। " +
+          "यदि संभव हो, योग्य इमिग्रेशन वकील से सलाह लें—खासकर यदि पहले के आदेश, आपराधिक इतिहास, या जटिल मुद्दे हों।",
+
+        footerText: "तनाव में भी पढ़ने योग्य बनाया गया है। इसे छोटा, शांत, और रिकॉर्ड पर रखें।"
+      },
+
+      pa: {
+        title: "ਇਮੀਗ੍ਰੇਸ਼ਨ ਕੋਰਟ (EOIR) ਸਕ੍ਰਿਪਟ — ਜੇ DHS ਜਾਂ ਜੱਜ ਮਾਮਲਾ ਰੱਦ ਕਰਨ ਦਾ ਸੁਝਾਅ ਦੇਣ",
+        subtitle: "ਬਿਨਾਂ ਵਕੀਲ ਵਾਲੇ ਲੋਕਾਂ ਲਈ ਛੋਟੀ, ਸ਼ਾਂਤ ਸਕ੍ਰਿਪਟ—ਜਿੱਥੇ ਸੰਭਵ ਹੋਵੇ, ਅਦਾਲਤੀ ਅਧਿਕਾਰ ਖੇਤਰ ਬਣਾਈ ਰੱਖਣ ਲਈ।",
+        langLabel: "ਭਾਸ਼ਾ",
+        printBtn: "ਪ੍ਰਿੰਟ",
+
+        communityNotice:
+          "<strong>ਕਮਿਊਨਿਟੀ ਰਿਵਿਊ ਨੋਟਿਸ:</strong><br>" +
+          "ਇਸ ਸਮੱਗਰੀ ਦੀ <strong>ਹਾਲੇ ਤੱਕ ਕਮਿਊਨਿਟੀ ਮੈਂਬਰਾਂ ਜਾਂ ਭਾਸ਼ਾ ਵਿਸ਼ੇਸ਼ਗਿਆਨਾਂ ਵੱਲੋਂ ਸਮੀਖਿਆ ਨਹੀਂ ਹੋਈ</strong>। " +
+          "ਇਹ ਅਦਾਲਤੀ ਪ੍ਰਕਿਰਿਆ ਸਮਝਣ ਅਤੇ ਆਪਣੇ ਆਪ ਵਕਾਲਤ ਕਰਨ ਵਿੱਚ ਮਦਦ ਲਈ <strong>ਨੇਕ ਨੀਅਤ ਨਾਲ</strong> ਸਾਂਝੀ ਕੀਤੀ ਗਈ ਹੈ।",
+
+        interpreterNotice:
+          "<strong>ਭਾਸ਼ਾ ਮਦਦ:</strong><br>" +
+          "ਜੇ ਅੰਗਰੇਜ਼ੀ ਤੁਹਾਡੀ ਪਹਿਲੀ ਭਾਸ਼ਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਅਦਾਲਤ ਤੋਂ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਦੁਭਾਸ਼ੀਆ (interpreter) ਮੰਗਣ ਦਾ ਹੱਕ ਹੈ। " +
+          "ਜੇ ਤੁਸੀਂ ਕੁਝ ਅੰਗਰੇਜ਼ੀ ਬੋਲ ਸਕਦੇ/ਸਕਦੀਆਂ ਹੋ, ਫਿਰ ਵੀ ਤੁਸੀਂ ਦੁਭਾਸ਼ੀਆ ਮੰਗ ਸਕਦੇ/ਸਕਦੀਆਂ ਹੋ।",
+
+        prefaceHeader: "ਸਭ ਤੋਂ ਪਹਿਲਾਂ: ਪੜ੍ਹਨ ਲਈ ਇਜਾਜ਼ਤ ਮੰਗੋ",
+        pill0: "ਇਹ ਪਹਿਲਾਂ ਕਹੋ",
+        prefaceScript: "“ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ, ਮੇਰੇ ਕੋਲ ਵਕੀਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਮੈਂ ਇੱਕ ਛੋਟਾ ਬਿਆਨ ਤਿਆਰ ਕੀਤਾ ਹੈ। ਕੀ ਮੈਂ ਇਸਨੂੰ ਪੜ੍ਹ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ?”",
+        prefaceNote: "ਜੇ ਜੱਜ “ਠੀਕ ਹੈ” ਕਹਿੰਦੇ ਹਨ (ਜਾਂ ਸਿਰ ਹਿਲਾਉਂਦੇ ਹਨ), ਤਾਂ ਹੇਠਾਂ ਮੁੱਖ ਸਕ੍ਰਿਪਟ ਪੜ੍ਹੋ। ਜੇ ਜੱਜ ਵਿਚਕਾਰ ਰੋਕਣ, ਤਾਂ ਰੁਕੋ ਅਤੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ।",
+
+        mainScriptHeader: "ਜੇ ਮਾਮਲਾ ਰੱਦ ਕਰਨ ਦਾ ਸੁਝਾਅ ਹੋਵੇ ਤਾਂ ਇਹ ਪੜ੍ਹੋ",
+        pill1: "ਮੁੱਖ ਸਕ੍ਰਿਪਟ",
+        mainScript:
+`“ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ, ਆਦਰ ਸਹਿਤ, ਮੈਂ ਆਪਣੇ ਮਾਮਲੇ ਨੂੰ ਰੱਦ ਕਰਨ ਦਾ ਵਿਰੋਧ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ।
+
+ਮੇਰੀ ਸ਼ਰਨ (asylum) ਦੀ ਅਰਜ਼ੀ ਲੰਬਿਤ ਹੈ, ਅਤੇ ਮੈਂ ਆਦਰ ਸਹਿਤ ਅਦਾਲਤ ਨੂੰ ਬੇਨਤੀ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ ਕਿ ਉਹ ਅਧਿਕਾਰ ਖੇਤਰ ਆਪਣੇ ਕੋਲ ਰੱਖੇ ਅਤੇ ਮੇਰੇ ਦਾਅਵੇ ’ਤੇ ਮੈਰਿਟ ਦੇ ਆਧਾਰ ’ਤੇ ਫੈਸਲਾ ਕਰੇ।
+
+ਜੇ ਅਦਾਲਤ ਅੱਜ ਅੱਗੇ ਵਧਣ ਲਈ ਤਿਆਰ ਨਹੀਂ ਹੈ, ਤਾਂ ਵਿਕਲਪ ਵਜੋਂ ਮੈਂ ਪ੍ਰਸ਼ਾਸਕੀ ਤੌਰ ’ਤੇ ਮਾਮਲਾ ਬੰਦ ਕਰਨ ਜਾਂ ਵਾਜਬ ਕਾਰਨ ਦੇ ਆਧਾਰ ’ਤੇ ਮੋਹਲਤ (continuance) ਦੀ ਬੇਨਤੀ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ, ਤਾਂ ਜੋ ਅਧਿਕਾਰ ਖੇਤਰ ਬਣਿਆ ਰਹੇ ਅਤੇ ਮੈਨੂੰ ਨੁਕਸਾਨ ਨਾ ਹੋਵੇ।
+
+ਮੈਂ ਭਲੇ ਇਰਾਦੇ ਨਾਲ ਹਾਜ਼ਰ ਹਾਂ ਅਤੇ ਕਾਨੂੰਨੀ ਤਰੀਕੇ ਨਾਲ ਅੱਗੇ ਵਧਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਧੰਨਵਾਦ, ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ।”`,
+        mainScriptNote: "ਸੁਝਾਅ: ਸ਼ਾਂਤ ਅਤੇ ਹੌਲੀ ਬੋਲੋ। ਪੜ੍ਹਨ ਤੋਂ ਬਾਅਦ ਰੁਕੋ, ਜਦ ਤੱਕ ਜੱਜ ਸਵਾਲ ਨਾ ਪੁੱਛਣ।",
+
+        interruptHeader: "ਜੇ ਜੱਜ ਵਿਚਕਾਰ ਰੋਕਣ",
+        pill4: "ਆਮ ਗੱਲ ਹੈ",
+        interruptScript:
+`“ਜੀ, ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ।”  (ਰੁਕੋ। ਸਵਾਲ ਦਾ ਛੋਟਾ ਅਤੇ ਸੱਚਾ ਜਵਾਬ ਦਿਓ।)
+
+ਫਿਰ: “ਕੀ ਮੈਂ ਛੋਟਾ ਬਿਆਨ ਪੂਰਾ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ, ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ?”`,
+        interruptNote: "ਜੱਜ ਦੇ ਉੱਤੇ ਬੋਲਣਾ ਨਹੀਂ। ਜੇ ਜੱਜ “ਨਹੀਂ” ਕਹਿਣ, ਤਾਂ ਰੁਕੋ ਅਤੇ ਸੁਣਵਾਈ ਜਾਰੀ ਰੱਖੋ।",
+
+        followupHeader: "ਜੇ ਜੱਜ ਕਹਿਣ “ਰੱਦ ਕਰਨਾ ਤੁਹਾਡੇ ਲਈ ਮਦਦਗਾਰ ਹੈ”",
+        pill2: "ਵਿਕਲਪਿਕ (ਇੱਕ ਵਾਕ)",
+        followupScript:
+`“ਆਦਰ ਸਹਿਤ, ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ, ਮਾਮਲਾ ਰੱਦ ਕਰਨ ਨਾਲ ਮੇਰਾ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਦਾਅਵਾ ਅਜੇ ਤੈਅ ਨਾ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਅਦਾਲਤ ਦਾ ਅਧਿਕਾਰ ਖਤਮ ਹੋ ਜਾਵੇਗਾ, ਇਸ ਲਈ ਮੈਂ ਅੱਗੇ ਵਧਣ ਜਾਂ ਮਾਮਲਾ ਸੰਭਾਲ ਕੇ ਰੱਖਣ ਦੀ ਬੇਨਤੀ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ।”`,
+        followupNote: "ਸਿਰਫ਼ ਲੋੜ ਹੋਵੇ ਤਾਂ ਵਰਤੋ। ਨਹੀਂ ਤਾਂ ਸਿਰਫ਼ ਮੁੱਖ ਸਕ੍ਰਿਪਟ ਪੜ੍ਹੋ।",
+
+        whyHeader: "ਜੇ ਜੱਜ ਪੁੱਛਣ “ਤੁਸੀਂ ਵਿਰੋਧ ਕਿਉਂ ਕਰ ਰਹੇ/ਰਹੀਆਂ ਹੋ?”",
+        pill3: "ਸੁਰੱਖਿਅਤ ਜਵਾਬ",
+        whyScript:
+`“ਕਿਉਂਕਿ ਮੈਂ ਅਦਾਲਤ ਦੇ ਅਧਿਕਾਰ ਹੇਠ ਆਪਣੀ ਸ਼ਰਨ ਅਰਜ਼ੀ ਨੂੰ ਕਾਨੂੰਨੀ ਤੌਰ ’ਤੇ ਅੱਗੇ ਵਧਾਉਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ, ਅਤੇ ਮਾਮਲਾ ਰੱਦ ਕਰਨ ਨਾਲ ਉਸ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਨੁਕਸਾਨ ਹੋਵੇਗਾ।”`,
+
+        howHeader: "ਅਦਾਲਤ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਪੜ੍ਹੋ (ਛੋਟੇ ਨਿਯਮ)",
+        howList: [
+          "ਪਹਿਲਾਂ ਇਜਾਜ਼ਤ ਮੰਗੋ: “ਕੀ ਮੈਂ ਇੱਕ ਛੋਟਾ ਬਿਆਨ ਪੜ੍ਹ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ?”",
+          "ਹੌਲੀ ਪੜ੍ਹੋ। ਇੱਕ ਵਾਕ ਇੱਕ ਵਾਰ।",
+          "ਜੇ ਜੱਜ ਰੋਕਣ, ਤਾਂ ਰੁਕੋ ਅਤੇ ਜਵਾਬ ਦਿਓ।",
+          "ਪ੍ਰਕਿਰਿਆ ਵਾਲੀਆਂ ਗੱਲਾਂ ’ਤੇ ਰਹੋ: “ਅਧਿਕਾਰ ਖੇਤਰ”, “ਫੈਸਲਾ”, “ਮੋਹਲਤ”, “administrative closure”.",
+          "ਜਦ ਤੱਕ ਜੱਜ ਨਾ ਪੁੱਛਣ, ਵਾਧੂ ਦਲੀਲ ਨਾ ਦਿਓ।"
+        ],
+        howSmall: "ਨੋਟ: ਬਹੁਤ ਸਾਰੇ ਜੱਜ ਬਿਨਾਂ ਵਕੀਲ ਵਾਲੇ ਲੋਕਾਂ ਨੂੰ ਛੋਟਾ ਤਿਆਰ ਕੀਤਾ ਬਿਆਨ ਪੜ੍ਹਣ ਦਿੰਦੇ ਹਨ। ਆਦਰ ਸਹਿਤ ਅਤੇ ਸੰਖੇਪ ਹੋਵੇ ਤਾਂ ਇਹ ਆਮ ਤੌਰ ’ਤੇ ਕਬੂਲ ਹੈ।",
+
+        doNotHeader: "ਕੀ ਨਾ ਕਹੋ (ਆਮ ਗਲਤੀਆਂ)",
+        doNotList: [
+          "“ਮੈਂ ਸਹਿਮਤ ਹਾਂ।” (ਜਦ ਤੱਕ ਤੁਸੀਂ ਨਤੀਜੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਾ ਸਮਝੋ)",
+          "“ਜੋ DHS ਕਹੇ ਉਹੀ।”",
+          "“ਮੈਂ ਬਸ ਇਹ ਖਤਮ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ।”",
+          "“ਮੈਂ ਬਾਅਦ ਵਿੱਚ ਮੁੜ ਫਾਇਲ ਕਰ ਲਵਾਂਗਾ/ਲਵਾਂਗੀ।”",
+          "“ਮੈਂ DHS ’ਤੇ ਭਰੋਸਾ ਕਰਦਾ/ਕਰਦੀ ਹਾਂ।”"
+        ],
+        calloutText: "<strong>ਕਿਉਂ:</strong> ਇਮੀਗ੍ਰੇਸ਼ਨ ਕੋਰਟ ਵਿੱਚ “ਰੱਦ ਕਰਨਾ” ਬਿਨਾਂ ਕਾਨੂੰਨੀ ਦਰਜਾ ਦਿੱਤੇ ਅਦਾਲਤ ਦਾ ਅਧਿਕਾਰ ਖਤਮ ਕਰ ਸਕਦਾ ਹੈ।",
+
+        remindersHeader: "ਛੋਟੀਆਂ ਯਾਦ ਦਿਵਾਉਣ ਵਾਲੀਆਂ ਗੱਲਾਂ",
+        remindersList: [
+          "ਇਹ ਪੇਜ ਪ੍ਰਿੰਟ ਕਰਕੇ ਜਾਂ ਆਫਲਾਈਨ ਸੇਵ ਕਰਕੇ ਲਿਆਓ।",
+          "ਜੇ ਹਾਂ/ਨਹੀਂ ਦੇ ਸਵਾਲ ਹੋਣ, ਛੋਟਾ ਅਤੇ ਸੱਚਾ ਜਵਾਬ ਦਿਓ।",
+          "ਜੇ ਦਬਾਅ ਮਹਿਸੂਸ ਹੋਵੇ, ਵਕੀਲ ਨਾਲ ਸਲਾਹ ਲਈ ਮੋਹਲਤ ਮੰਗੋ।",
+          "ਸ਼ਾਂਤ ਅਤੇ ਪ੍ਰਕਿਰਿਆਤਮਕ ਰਹੋ: “ਅਧਿਕਾਰ ਖੇਤਰ”, “ਫੈਸਲਾ”, “ਮੋਹਲਤ”, “administrative closure”."
+        ],
+
+        disclaimerHeader: "ਮਹੱਤਵਪੂਰਨ ਅਸਵੀਕਰਨ",
+        disclaimerText:
+          "ਇਹ ਆਮ ਸ਼ਿੱਖਿਆਤਮਕ ਜਾਣਕਾਰੀ ਹੈ, ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ। ਇਹ ICE ਦੀ ਕਾਰਵਾਈ ਨੂੰ ਰੋਕ ਨਹੀਂ ਸਕਦੀ। " +
+          "ਅਦਾਲਤੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਉਪਲਬਧ ਵਿਕਲਪ (ਜਿਵੇਂ administrative closure) ਥਾਂ ਅਤੇ ਕਾਨੂੰਨੀ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਬਦਲ ਸਕਦੇ ਹਨ। " +
+          "ਅਨੁਵਾਦ ਪਹੁੰਚ ਲਈ ਹਨ ਅਤੇ ਹਾਲੇ ਤੱਕ ਕਮਿਊਨਿਟੀ ਮੈਂਬਰਾਂ ਜਾਂ ਭਾਸ਼ਾ ਵਿਸ਼ੇਸ਼ਗਿਆਨਾਂ ਵੱਲੋਂ ਸਮੀਖਿਆ ਨਹੀਂ ਹੋਈ। " +
+          "ਜੇ ਹੋ ਸਕੇ, ਯੋਗ ਇਮੀਗ੍ਰੇਸ਼ਨ ਵਕੀਲ ਨਾਲ ਸਲਾਹ ਕਰੋ—ਖਾਸ ਕਰਕੇ ਜੇ ਪੁਰਾਣੇ ਆਦੇਸ਼, ਅਪਰਾਧਿਕ ਇਤਿਹਾਸ, ਜਾਂ ਜਟਿਲ ਮਸਲੇ ਹੋਣ।",
+
+        footerText: "ਤਣਾਅ ਵਿੱਚ ਵੀ ਪੜ੍ਹਨ ਯੋਗ ਬਣਾਇਆ ਗਿਆ ਹੈ। ਛੋਟਾ, ਸ਼ਾਂਤ, ਅਤੇ ਰਿਕਾਰਡ ’ਤੇ ਰੱਖੋ।"
+      },
+
+      ta: {
+        title: "குடியேற்ற நீதிமன்ற (EOIR) உரை — DHS அல்லது நீதிபதி வழக்கை தள்ளுபடி செய்ய முன்மொழிந்தால்",
+        subtitle: "வழக்கறிஞர் இல்லாதவர்களுக்கு அமைதியான, சுருக்கமான உரை—சாத்தியமானால் நீதிமன்ற அதிகார வரம்பை பாதுகாக்க உதவுவதற்கு.",
+        langLabel: "மொழி",
+        printBtn: "அச்சிடு",
+
+        communityNotice:
+          "<strong>சமூக மதிப்பாய்வு அறிவிப்பு:</strong><br>" +
+          "இந்த உள்ளடக்கம் <strong>இன்னும் சமூக உறுப்பினர்கள் அல்லது மொழி நிபுணர்களால் மதிப்பாய்வு செய்யப்படவில்லை</strong>. " +
+          "நீதிமன்ற நடைமுறையை புரிந்துகொள்ளவும், தங்களுக்காக பேசவும் உதவுவதற்காக <strong>நல்ல நம்பிக்கையுடன்</strong> பகிரப்படுகிறது.",
+
+        interpreterNotice:
+          "<strong>மொழி உதவி:</strong><br>" +
+          "ஆங்கிலம் உங்கள் முதல் மொழி அல்ல என்றால், நீங்கள் சிறப்பாக புரிந்துகொள்ளும் மொழியில் நீதிமன்றத்தில் மொழிபெயர்ப்பாளரை (interpreter) கேட்கும் உரிமை உங்களுக்கு உள்ளது. " +
+          "சிறிதளவு ஆங்கிலம் பேசக்கூடியவராக இருந்தாலும் நீங்கள் மொழிபெயர்ப்பாளரை கேட்கலாம்.",
+
+        prefaceHeader: "முதலில்: வாசிக்க அனுமதி கேளுங்கள்",
+        pill0: "இதைக் முதலில் சொல்லுங்கள்",
+        prefaceScript: "“மாண்புமிகு நீதிபதி அவர்களே, எனக்கு வழக்கறிஞர் இல்லை, மேலும் நான் ஒரு சிறிய அறிக்கையை தயார் செய்துள்ளேன். அதை நான் வாசிக்க அனுமதி தர முடியுமா?”",
+        prefaceNote: "நீதிபதி “சரி” என்று சொன்னால் (அல்லது சைகை செய்தால்), கீழே உள்ள முதன்மை உரையை வாசியுங்கள். நீதிபதி இடையில் தடை செய்தால், நிறுத்தி கேள்விக்கு பதிலளியுங்கள்.",
+
+        mainScriptHeader: "தள்ளுபடி முன்மொழிந்தால் இதை வாசியுங்கள்",
+        pill1: "முதன்மை உரை",
+        mainScript:
+`“மாண்புமிகு நீதிபதி அவர்களே, மரியாதையுடன், என் வழக்கை தள்ளுபடி செய்வதற்கு நான் எதிர்ப்பு தெரிவிக்கிறேன்.
+
+எனது அகதி (asylum) விண்ணப்பம் நிலுவையில் உள்ளது, மேலும் நீதிமன்றம் தனது அதிகார வரம்பைத் தொடர வைத்துக் கொண்டு என் கோரிக்கையை அதன் சாராம்சத்தின் அடிப்படையில் தீர்மானிக்குமாறு மரியாதையுடன் கேட்டுக்கொள்கிறேன்.
+
+இன்று நீதிமன்றம் தொடர விரும்பவில்லை என்றால், மாற்றாக நிர்வாக ரீதியாக வழக்கை மூடவோ அல்லது நியாயமான காரணத்தின் அடிப்படையில் ஒத்திவைப்பு (continuance) வழங்கவோ கேட்டுக்கொள்கிறேன், இதனால் அதிகார வரம்பு பாதுகாக்கப்பட்டு எனக்கு பாதிப்பு ஏற்படாது.
+
+நான் நல்ல நம்பிக்கையுடன் முன்னிலையாகி, சட்டப்படி முன்னேற விரும்புகிறேன். நன்றி, மாண்புமிகு நீதிபதி அவர்களே.”`,
+        mainScriptNote: "குறிப்பு: அமைதியாகவும் மெதுவாகவும் பேசுங்கள். வாசித்த பிறகு நிறுத்துங்கள்; நீதிபதி கேள்வி கேட்டால் மட்டுமே தொடருங்கள்.",
+
+        interruptHeader: "நீதிபதி இடையில் தடை செய்தால்",
+        pill4: "இது சாதாரணம்",
+        interruptScript:
+`“ஆம், மாண்புமிகு நீதிபதி அவர்களே.”  (நிறுத்துங்கள். கேள்விக்கு சுருக்கமாகவும் உண்மையாகவும் பதில் சொல்லுங்கள்.)
+
+பிறகு: “என் சிறிய அறிக்கையை முடிக்க அனுமதி தர முடியுமா, மாண்புமிகு நீதிபதி அவர்களே?”`,
+        interruptNote: "நீதிபதியின் பேச்சை மிதிக்க வேண்டாம். நீதிபதி “இல்லை” என்றால், நிறுத்தி விசாரணையை தொடருங்கள்.",
+
+        followupHeader: "நீதிபதி “இதனால் உங்களுக்கு உதவி” என்று சொன்னால்",
+        pill2: "விருப்பமான (ஒரு வாக்கியம்)",
+        followupScript:
+`“மரியாதையுடன், மாண்புமிகு நீதிபதி அவர்களே, வழக்கை தள்ளுபடி செய்வதால் என் பாதுகாப்பு கோரிக்கை இன்னும் தீர்மானிக்கப்படாத நிலையில் நீதிமன்றத்தின் அதிகார வரம்பு நீங்கிவிடும்; எனவே வழக்கை தொடரவோ அல்லது பாதுகாக்கவோ கேட்டுக்கொள்கிறேன்.”`,
+        followupNote: "தேவைப்பட்டால் மட்டும் பயன்படுத்துங்கள். இல்லையெனில் முதன்மை உரையையே வாசியுங்கள்.",
+
+        whyHeader: "நீதிபதி “ஏன் எதிர்க்கிறீர்கள்?” என்று கேட்டால்",
+        pill3: "பாதுகாப்பான பதில்",
+        whyScript:
+`“நீதிமன்றத்தின் அதிகார வரம்பின் கீழ் என் அகதி விண்ணப்பத்தை சட்டப்படி தொடர விரும்புகிறேன்; வழக்கை தள்ளுபடி செய்வது அந்த செயல்முறைக்கு பாதிப்பை ஏற்படுத்தும்.”`,
+
+        howHeader: "நீதிமன்றத்தில் இதை எப்படி வாசிப்பது (விரைவு விதிகள்)",
+        howList: [
+          "முதலில் அனுமதி கேளுங்கள்: “சிறிய அறிக்கையை வாசிக்கலாமா?”",
+          "மெதுவாக வாசியுங்கள். ஒரு வாக்கியம் ஒரு முறை.",
+          "நீதிபதி தடை செய்தால், நிறுத்தி பதில் சொல்லுங்கள்.",
+          "நடைமுறை சொற்களில் இருங்கள்: “அதிகார வரம்பு”, “சாராம்ச தீர்ப்பு”, “ஒத்திவைப்பு”, “administrative closure”.",
+          "நீதிபதி கேட்டால் மட்டுமே கூடுதல் வாதம் சொல்லுங்கள்."
+        ],
+        howSmall: "குறிப்பு: வழக்கறிஞர் இல்லாதவர்கள் சுருக்கமான தயாரான உரையை வாசிப்பதை பல நீதிபதிகள் அனுமதிக்கிறார்கள். மரியாதையுடனும் சுருக்கமாகவும் இருந்தால் இது பொதுவாக ஏற்றுக்கொள்ளப்படுகிறது.",
+
+        doNotHeader: "சொல்லக்கூடாதவை (பொதுவான தவறுகள்)",
+        doNotList: [
+          "“நான் ஒத்துக்கொள்கிறேன்.” (விளைவுகளை முழுமையாக புரிந்தால் மட்டுமே)",
+          "“DHS சொல்வது எதுவோ அதே.”",
+          "“இது முடிந்துவிட வேண்டும்.”",
+          "“பின்னர் மீண்டும் தாக்கல் செய்கிறேன்.”",
+          "“நான் DHS-ஐ நம்புகிறேன்.”"
+        ],
+        calloutText: "<strong>ஏன்:</strong> குடியேற்ற நீதிமன்றத்தில் “தள்ளுபடி” என்பது சட்ட நிலை வழங்காமல் நீதிமன்ற அதிகார வரம்பை நீக்கிவிடலாம்.",
+
+        remindersHeader: "விரைவு நினைவூட்டல்கள்",
+        remindersList: [
+          "இந்தப் பக்கத்தை அச்சிட்டு அல்லது இணையமின்றி சேமித்து கொண்டு வாருங்கள்.",
+          "ஆம்/இல்லை கேள்விகள் வந்தால், சுருக்கமாகவும் உண்மையாகவும் பதில் சொல்லுங்கள்.",
+          "அழுத்தம் இருப்பதாக உணர்ந்தால், வழக்கறிஞரை ஆலோசிக்க ஒத்திவைப்பு கேளுங்கள்.",
+          "மரியாதையாகவும் நடைமுறையாகவும் இருங்கள்: “அதிகார வரம்பு”, “தீர்ப்பு”, “ஒத்திவைப்பு”, “administrative closure”."
+        ],
+
+        disclaimerHeader: "முக்கிய மறுப்பு",
+        disclaimerText:
+          "இது பொதுவான கல்வி தகவல் மட்டுமே; சட்ட ஆலோசனை அல்ல. இது ICE நடவடிக்கைகளை தடுக்க முடியாது. " +
+          "நீதிமன்ற நடைமுறைகளும் கிடைக்கும் கருவிகளும் (administrative closure போன்றவை) இடத்தையும் சட்ட விதிகளையும் பொறுத்து மாறலாம். " +
+          "மொழிபெயர்ப்புகள் அணுகலுக்காக வழங்கப்படுகின்றன; அவை இன்னும் சமூக உறுப்பினர்கள் அல்லது மொழி நிபுணர்களால் மதிப்பாய்வு செய்யப்படவில்லை. " +
+          "முடிந்தால் தகுதியான குடியேற்ற வழக்கறிஞரை அணுகுங்கள்—குறிப்பாக முன் உத்தரவு, குற்ற வரலாறு, அல்லது சிக்கலான விஷயங்கள் இருந்தால்.",
+
+        footerText: "அழுத்தத்தில் வாசிக்க ஏற்றவாறு வடிவமைக்கப்பட்டுள்ளது. சுருக்கமாகவும் அமைதியாகவும் பதிவில் இருக்குமாறு பேசுங்கள்."
+      },
+
+      gu: {
+        title: "ઇમિગ્રેશન કોર્ટ (EOIR) સ્ક્રિપ્ટ — જો DHS અથવા જજ કેસ રદ કરવાનો પ્રસ્તાવ આપે",
+        subtitle: "વકીલ વિના લોકો માટે ટૂંકી, શાંતિપૂર્ણ સ્ક્રિપ્ટ—જ્યાં શક્ય હોય ત્યાં અદાલતનું અધિકારક્ષેત્ર જાળવવામાં મદદ માટે.",
+        langLabel: "ભાષા",
+        printBtn: "પ્રિન્ટ",
+
+        communityNotice:
+          "<strong>સમુદાય સમીક્ષા સૂચના:</strong><br>" +
+          "આ સામગ્રીની <strong>હજુ સુધી સમુદાયના સભ્યો અથવા ભાષા નિષ્ણાતો દ્વારા સમીક્ષા કરવામાં આવી નથી</strong>. " +
+          "કોર્ટની પ્રક્રિયા સમજવામાં અને પોતાનો પક્ષ રાખવામાં મદદ કરવા માટે તેને <strong>સદ્ભાવનાથી</strong> શેર કરવામાં આવે છે।",
+
+        interpreterNotice:
+          "<strong>ભાષા મદદ:</strong><br>" +
+          "જો અંગ્રેજી તમારી પ્રથમ ભાષા ન હોય, તો તમને કોર્ટને તમારી ભાષામાં દुभાષિયો (interpreter) આપવા માટે વિનંતી કરવાનો અધિકાર છે. " +
+          "તમે થોડું અંગ્રેજી બોલી શકો તેમ હોવ તો પણ તમે દुभાષિયો માંગી શકો છો.",
+
+        prefaceHeader: "પહેલા: વાંચવા માટે પરવાનગી માંگو",
+        pill0: "આ પહેલા કહો",
+        prefaceScript: "“માનનીય ન્યાયાધીશ સાહેબ/સાહેબા, મારી પાસે વકીલ નથી, અને મેં એક ટૂંકું નિવેદન તૈયાર કર્યું છે. શું હું તેને વાંચી શકું?”",
+        prefaceNote: "જો જજ “બરાબર” કહે (અથવા સંકેત આપે), તો નીચે મુખ્ય સ્ક્રિપ્ટ વાંચો. જો જજ વચ્ચે અટકાવે, તો રોકાઓ અને પ્રશ્નનો જવાબ આપો.",
+
+        mainScriptHeader: "જો કેસ રદ કરવાનો પ્રસ્તાવ આવે તો આ વાંચો",
+        pill1: "મુખ્ય સ્ક્રિપ્ટ",
+        mainScript:
+`“માનનીય ન્યાયાધીશ સાહેબ/સાહેબા, આદરપૂર્વક, હું મારા કેસને રદ કરવાનો વિરોધ કરું છું.
+
+મારી આશ્રય (asylum) અરજી બાકી છે, અને હું આદરપૂર્વક વિનંતી કરું છું કે અદાલત પોતાનું અધિકારક્ષેત્ર જાળવી રાખે અને મારા દાવા પર તેની ગુણવત્તા આધારે નિર્ણય કરે.
+
+વૈકલ્પિક રીતે, જો અદાલત આજે આગળ વધવા ઈચ્છતી ન હોય, તો હું પ્રશાસકી રીતે કેસ બંધ કરવા અથવા યોગ્ય કારણસર મુલતવી (continuance) આપવા વિનંતી કરું છું, જેથી અધિકારક્ષેત્ર જળવાઈ રહે અને મને નુકસાન ન થાય.
+
+હું સદ્ભાવનાથી હાજર છું અને કાનૂની રીતે આગળ વધવા ઈચ્છું છું. આભાર, માનનીય ન્યાયાધીશ સાહેબ/સાહેબા.”`,
+        mainScriptNote: "ટિપ: શાંતિથી અને ધીમે બોલો. વાંચ્યા પછી રોકાઓ, જ્યાં સુધી જજ પ્રશ્ન ન પૂછે.",
+
+        interruptHeader: "જો જજ વચ્ચે અટકાવે",
+        pill4: "ખૂબ સામાન્ય",
+        interruptScript:
+`“હા, માનનીય ન્યાયાધીશ સાહેબ/સાહેબા.”  (રોકાઓ. પ્રશ્નનો ટૂંકો અને સાચો જવાબ આપો.)
+
+પછી: “શું હું મારું ટૂંકું નિવેદન પૂરુ કરી શકું, માનનીય ન્યાયાધીશ સાહેબ/સાહેબા?”`,
+        interruptNote: "જજની ઉપર બોલશો નહીં. જો જજ “ના” કહે, તો રોકાઓ અને કાર્યવાહી ચાલુ રાખો.",
+
+        followupHeader: "જો જજ કહે “કેસ રદ થવાથી તમને મદદ થશે”",
+        pill2: "વૈકલ્પિક (એક વાક્ય)",
+        followupScript:
+`“આદરપૂર્વક, માનનીય ન્યાયાધીશ સાહેબ/સાહેબા, કેસને રદ કરવાથી મારી સુરક્ષા સંબંધિત અરજી હજી નિર્ધારિત ન થઈ હોય તે સ્થિતિમાં અદાલતનું અધિકારક્ષેત્ર સમાપ્ત થઈ જશે; તેથી હું કેસ આગળ વધારવા અથવા તેને સુરક્ષિત રાખવા વિનંતી કરું છું.”`,
+        followupNote: "માત્ર જરૂર હોય ત્યારે ઉપયોગ કરો. નહિતર ફક્ત મુખ્ય સ્ક્રિપ્ટ વાંચો.",
+
+        whyHeader: "જો જજ પૂછે “તમે વિરોધ કેમ કરો છો?”",
+        pill3: "સુરક્ષિત જવાબ",
+        whyScript:
+`“કારણ કે હું અદાલતના અધિકારક્ષેત્ર હેઠળ મારી આશ્રય અરજીને કાનૂની રીતે આગળ વધારવા ઈચ્છું છું, અને કેસ રદ થવાથી તે પ્રક્રિયાને નુકસાન થશે.”`,
+
+        howHeader: "કોર્ટમાં આ કેવી રીતે વાંચવું (ઝડપી નિયમો)",
+        howList: [
+          "પહેલા પરવાનગી માંגו: “શું હું ટૂંકું નિવેદન વાંચી શકું?”",
+          "ધીમે વાંચો. એક વાક્ય એક વખત.",
+          "જો જજ વચ્ચે અટકાવે, તો રોકાઓ અને જવાબ આપો.",
+          "પ્રક્રિયા પર રહો: “અધિકારક્ષેત્ર”, “નિર્ણય”, “મુલતવી”, “administrative closure”.",
+          "જજ ન પૂછે ત્યાં સુધી વધારાની દલીલ ન ઉમેરો."
+        ],
+        howSmall: "નોટ: ઘણા જજ વકીલ વિના લોકો માટે ટૂંકું તૈયાર કરેલું નિવેદન વાંચવાની મંજૂરી આપે છે. આદરપૂર્વક અને ટૂંકું હોય તો સામાન્ય રીતે સ્વીકાર્ય છે.",
+
+        doNotHeader: "શું ન કહો (સામાન્ય ભૂલો)",
+        doNotList: [
+          "“હું સહમત છું.” (જો તમે પરિણામ સંપૂર્ણ રીતે સમજો તો જ)",
+          "“DHS જે ભલામણ કરે તે જ.”",
+          "“હું બસ આ પૂરુ કરવા માંગું છું.”",
+          "“હું પછી ફરીથી ફાઈલ કરી દઈશ.”",
+          "“મને DHS પર વિશ્વાસ છે.”"
+        ],
+        calloutText: "<strong>કેમ:</strong> ઇમિગ્રેશન કોર્ટમાં “કેસ રદ થવો” કાનૂની સ્ટેટસ આપ્યા વિના અદાલતનું અધિકારક્ષેત્ર ખતમ કરી શકે છે.",
+
+        remindersHeader: "ઝડપી યાદ અપાવણીઓ",
+        remindersList: [
+          "આ પેજ પ્રિન્ટ કરીને અથવા ઑફલાઇન સેવ કરીને લાવો.",
+          "જો હા/ના પ્રશ્ન આવે, તો ટૂંકમાં અને સાચું બોલો.",
+          "જો દબાણ લાગે, તો વકીલને મળવા માટે મુલતવી માંગો.",
+          "શાંતિથી અને પ્રક્રિયાત્મક રહો: “અધિકારક્ષેત્ર”, “નિર્ણય”, “મુલતવી”, “administrative closure”."
+        ],
+
+        disclaimerHeader: "મહત્વપૂર્ણ અસ્વીકરણ",
+        disclaimerText:
+          "આ સામાન્ય શૈક્ષણિક માહિતી છે, કાનૂની સલાહ નથી. આ ICEની કાર્યવાહી રોકી શકતું નથી. " +
+          "કોર્ટની પ્રક્રિયાઓ અને ઉપલબ્ધ વિકલ્પો (જેમ કે administrative closure) સ્થળ અને કાનૂની નિયમો મુજબ બદલાઈ શકે છે. " +
+          "ભાષાંતરો ઍક્સેસ માટે આપવામાં આવે છે અને હજુ સુધી સમુદાયના સભ્યો અથવા ભાષા નિષ્ણાતો દ્વારા સમીક્ષા કરવામાં આવી નથી. " +
+          "જો શક્ય હોય તો લાયક ઇમિગ્રેશન વકીલની સલાહ લો—ખાસ કરીને જો અગાઉના ઓર્ડર, ગુનાહિત ઇતિહાસ, અથવા જટિલ મુદ્દા હોય.",
+
+        footerText: "તણાવમાં પણ વાંચી શકાય તે રીતે બનાવ્યું છે. ટૂંકું, શાંત, અને રેકોર્ડ પર રાખો."
+      }
+    };
+
+    function setLang(lang){
+      const t = TEXT[lang] || TEXT.en;
+      document.documentElement.lang = lang;
+
+      el("title").textContent = t.title;
+      el("subtitle").textContent = t.subtitle;
+      el("langLabel").textContent = t.langLabel;
+      el("printBtn").textContent = t.printBtn;
+
+      el("communityNotice").innerHTML = t.communityNotice;
+      el("interpreterNotice").innerHTML = t.interpreterNotice;
+
+      el("prefaceHeader").childNodes[0].textContent = t.prefaceHeader + " ";
+      el("pill0").textContent = t.pill0;
+      el("prefaceScript").textContent = t.prefaceScript;
+      el("prefaceNote").textContent = t.prefaceNote;
+
+      el("mainScriptHeader").childNodes[0].textContent = t.mainScriptHeader + " ";
+      el("pill1").textContent = t.pill1;
+      el("mainScript").textContent = t.mainScript;
+      el("mainScriptNote").textContent = t.mainScriptNote;
+
+      el("interruptHeader").childNodes[0].textContent = t.interruptHeader + " ";
+      el("pill4").textContent = t.pill4;
+      el("interruptScript").textContent = t.interruptScript;
+      el("interruptNote").textContent = t.interruptNote;
+
+      el("followupHeader").childNodes[0].textContent = t.followupHeader + " ";
+      el("pill2").textContent = t.pill2;
+      el("followupScript").textContent = t.followupScript;
+      el("followupNote").textContent = t.followupNote;
+
+      el("whyHeader").childNodes[0].textContent = t.whyHeader + " ";
+      el("pill3").textContent = t.pill3;
+      el("whyScript").textContent = t.whyScript;
+
+      el("howHeader").textContent = t.howHeader;
+      const howUl = el("howList");
+      howUl.innerHTML = "";
+      t.howList.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        howUl.appendChild(li);
+      });
+      el("howSmall").textContent = t.howSmall;
+
+      el("doNotHeader").textContent = t.doNotHeader;
+      const doNotUl = el("doNotList");
+      doNotUl.innerHTML = "";
+      t.doNotList.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        doNotUl.appendChild(li);
+      });
+
+      el("calloutText").innerHTML = t.calloutText;
+
+      el("remindersHeader").textContent = t.remindersHeader;
+      const remUl = el("remindersList");
+      remUl.innerHTML = "";
+      t.remindersList.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        remUl.appendChild(li);
+      });
+
+      el("disclaimerHeader").textContent = t.disclaimerHeader;
+      el("disclaimerText").textContent = t.disclaimerText;
+
+      el("footerText").textContent = t.footerText;
+    }
+
+    el("lang").addEventListener("change", (e) => setLang(e.target.value));
+    el("printBtn").addEventListener("click", () => window.print());
+
+    // Initialize
+    setLang(el("lang").value);
+  </script>
+</body>
+</html>
