@@ -162,21 +162,24 @@
       .callout{background:#fff8ea; color:#000}
       .pill{color:#333;border-color:#ccc;background:#f5f5f5}
     }
-    /* Make the closed dropdown readable on the dark background */
-    select {
-      color: var(--text);
-      background: rgba(255,255,255,.08);
-    }
-    /* Make dropdown options readable when the menu opens (often white background) */
-    select option {
-      color: #111 !important;          /* readable on white */
-      background: #fff !important;     /* consistent dropdown background */
-    } 
-    /* Optional: improve hover/selection readability (browser support varies) */
-    select option:checked {
-      background: #dbe6ff !important;
-      color: #111 !important;
-    }
+/* Make the closed dropdown readable on the dark background */
+select {
+  color: var(--text);
+  background: rgba(255,255,255,.08);
+}
+
+/* Make dropdown options readable when the menu opens (often white background) */
+select option {
+  color: #111 !important;          /* readable on white */
+  background: #fff !important;     /* consistent dropdown background */
+}
+
+/* Optional: improve hover/selection readability (browser support varies) */
+select option:checked {
+  background: #dbe6ff !important;
+  color: #111 !important;
+}
+
   </style>
 </head>
 <body>
@@ -205,6 +208,8 @@
       <div class="callout" id="communityNotice"></div>
       <div class="callout" id="interpreterNotice"></div>
     </div>
+
+    <div class="callout" id="whoForNotice"></div>
 
     <div class="grid">
       <section class="card">
@@ -315,6 +320,11 @@ Then: “May I finish the short statement, Your Honor?”</pre>
           "If English is not your first language, you have the right to ask the Court for an interpreter in your language. " +
           "You may ask for an interpreter even if you speak some English.",
 
+        whoForNotice:
+          "<strong>Who this is for:</strong><br>" +
+           "Individuals who have filed a <strong>Form I-589</strong> and have a hearing scheduled with <strong>EOIR (Immigration Court)       </strong>.",
+
+
         prefaceHeader: "First: ask permission to read",
         pill0: "Say this first",
         prefaceScript: "“Your Honor, I am not represented, and I have prepared a short statement. May I read it?”",
@@ -404,6 +414,11 @@ Then: “May I finish the short statement, Your Honor?”`,
           "<strong>Ayuda de idioma:</strong><br>" +
           "Si el inglés no es su primer idioma, usted tiene el derecho de pedirle a la Corte un intérprete en su idioma. " +
           "Puede pedir un intérprete aunque hable algo de inglés.",
+
+        whoForNotice:
+  "<strong>Para quién es:</strong><br>" +
+  "Personas que han presentado el <strong>Formulario I-589</strong> y tienen una audiencia programada con <strong>EOIR (Corte de Inmigración)</strong>.",
+
 
         prefaceHeader: "Primero: pida permiso para leer",
         pill0: "Diga esto primero",
@@ -495,6 +510,10 @@ Luego: “¿Puedo terminar la declaración corta, Su Señoría?”`,
           "Si angle pa premye lang ou, ou gen dwa mande Tribinal la yon entèprèt nan lang ou konprann pi byen. " +
           "Ou ka mande yon entèprèt menm si ou pale yon ti angle.",
 
+whoForNotice:
+  "<strong>Pou kiyès li ye:</strong><br>" +
+  "Moun ki depoze <strong>Fòm I-589</strong> epi ki gen yon odyans fikse nan <strong>EOIR (Tribinal Imigrasyon)</strong>.",
+
         prefaceHeader: "Premye: mande pèmisyon pou li",
         pill0: "Dige sa an premye",
         prefaceScript: "“Su Onorab, mwen pa gen avoka, epi mwen prepare yon ti deklarasyon kout. Èske mwen ka li li?”",
@@ -584,6 +603,10 @@ Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
           "<strong>भाषा सहायता:</strong><br>" +
           "यदि अंग्रेज़ी आपकी पहली भाषा नहीं है, तो आपको अदालत से अपनी भाषा में दुभाषिया (interpreter) मांगने का अधिकार है। " +
           "यदि आप कुछ अंग्रेज़ी बोलते/बोलती हों तब भी आप दुभाषिया मांग सकते/सकती हैं।",
+
+whoForNotice:
+  "<strong>यह किसके लिए है:</strong><br>" +
+  "वे व्यक्ति जिन्होंने <strong>Form I-589</strong> दाखिल किया है और जिनकी <strong>EOIR (इमिग्रेशन कोर्ट)</strong> में सुनवाई निर्धारित है।",
 
         prefaceHeader: "पहले: पढ़ने की अनुमति माँगें",
         pill0: "यह पहले कहें",
@@ -675,6 +698,10 @@ Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
           "ਜੇ ਅੰਗਰੇਜ਼ੀ ਤੁਹਾਡੀ ਪਹਿਲੀ ਭਾਸ਼ਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਅਦਾਲਤ ਤੋਂ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਦੁਭਾਸ਼ੀਆ (interpreter) ਮੰਗਣ ਦਾ ਹੱਕ ਹੈ। " +
           "ਜੇ ਤੁਸੀਂ ਕੁਝ ਅੰਗਰੇਜ਼ੀ ਬੋਲ ਸਕਦੇ/ਸਕਦੀਆਂ ਹੋ, ਫਿਰ ਵੀ ਤੁਸੀਂ ਦੁਭਾਸ਼ੀਆ ਮੰਗ ਸਕਦੇ/ਸਕਦੀਆਂ ਹੋ।",
 
+whoForNotice:
+  "<strong>ਇਹ ਕਿਸ ਲਈ ਹੈ:</strong><br>" +
+  "ਉਹ ਵਿਅਕਤੀ ਜਿਨ੍ਹਾਂ ਨੇ <strong>Form I-589</strong> ਦਾਖਲ ਕੀਤਾ ਹੈ ਅਤੇ ਜਿਨ੍ਹਾਂ ਦੀ <strong>EOIR (ਇਮੀਗ੍ਰੇਸ਼ਨ ਕੋਰਟ)</strong> ਵਿੱਚ ਸੁਣਵਾਈ ਤੈਅ ਹੈ।",
+
         prefaceHeader: "ਸਭ ਤੋਂ ਪਹਿਲਾਂ: ਪੜ੍ਹਨ ਲਈ ਇਜਾਜ਼ਤ ਮੰਗੋ",
         pill0: "ਇਹ ਪਹਿਲਾਂ ਕਹੋ",
         prefaceScript: "“ਮਾਣਯੋਗ ਜੱਜ ਸਾਹਿਬ/ਸਾਹਿਬਾ, ਮੇਰੇ ਕੋਲ ਵਕੀਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਮੈਂ ਇੱਕ ਛੋਟਾ ਬਿਆਨ ਤਿਆਰ ਕੀਤਾ ਹੈ। ਕੀ ਮੈਂ ਇਸਨੂੰ ਪੜ੍ਹ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ?”",
@@ -764,6 +791,10 @@ Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
           "<strong>மொழி உதவி:</strong><br>" +
           "ஆங்கிலம் உங்கள் முதல் மொழி அல்ல என்றால், நீங்கள் சிறப்பாக புரிந்துகொள்ளும் மொழியில் நீதிமன்றத்தில் மொழிபெயர்ப்பாளரை (interpreter) கேட்கும் உரிமை உங்களுக்கு உள்ளது. " +
           "சிறிதளவு ஆங்கிலம் பேசக்கூடியவராக இருந்தாலும் நீங்கள் மொழிபெயர்ப்பாளரை கேட்கலாம்.",
+
+whoForNotice:
+  "<strong>இது யாருக்காக:</strong><br>" +
+  "<strong>Form I-589</strong> தாக்கல் செய்திருப்பவர்கள் மற்றும் <strong>EOIR (குடியேற்ற நீதிமன்றம்)</strong> விசாரணை தேதி நிர்ணயிக்கப்பட்டிருப்பவர்கள்.",
 
         prefaceHeader: "முதலில்: வாசிக்க அனுமதி கேளுங்கள்",
         pill0: "இதைக் முதலில் சொல்லுங்கள்",
@@ -855,6 +886,10 @@ Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
           "જો અંગ્રેજી તમારી પ્રથમ ભાષા ન હોય, તો તમને કોર્ટને તમારી ભાષામાં દुभાષિયો (interpreter) આપવા માટે વિનંતી કરવાનો અધિકાર છે. " +
           "તમે થોડું અંગ્રેજી બોલી શકો તેમ હોવ તો પણ તમે દुभાષિયો માંગી શકો છો.",
 
+whoForNotice:
+  "<strong>આ કોના માટે છે:</strong><br>" +
+  "જે વ્યક્તિઓએ <strong>Form I-589</strong> દાખલ કર્યું છે અને જેમની <strong>EOIR (ઇમિગ્રેશન કોર્ટ)</strong>માં સુનાવણી નક્કી છે.",
+
         prefaceHeader: "પહેલા: વાંચવા માટે પરવાનગી માંگو",
         pill0: "આ પહેલા કહો",
         prefaceScript: "“માનનીય ન્યાયાધીશ સાહેબ/સાહેબા, મારી પાસે વકીલ નથી, અને મેં એક ટૂંકું નિવેદન તૈયાર કર્યું છે. શું હું તેને વાંચી શકું?”",
@@ -941,6 +976,8 @@ Apre sa: “Èske mwen ka fini ti deklarasyon kout la, Su Onorab?”`,
 
       el("communityNotice").innerHTML = t.communityNotice;
       el("interpreterNotice").innerHTML = t.interpreterNotice;
+      el("whoForNotice").innerHTML = t.whoForNotice;
+
 
       el("prefaceHeader").childNodes[0].textContent = t.prefaceHeader + " ";
       el("pill0").textContent = t.pill0;
